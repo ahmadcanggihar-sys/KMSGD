@@ -76,6 +76,15 @@
       "content": "Hymne KMSGD Jabodetabek dan Mars KMSGD Jabodetabek dinyanyikan pada setiap kegiatan resmi organisasi. Audio belum tersedia pada sumber publik.",
       "seoTitle": "Hymne & Mars",
       "metaDescription": "Hymne dan Mars KMSGD Jabodetabek."
+    },
+    {
+      "title": "Hymne & Mars",
+      "slug": "mars",
+      "eyebrow": "TENTANG KAMI",
+      "excerpt": "Hymne dan Mars KMSGD Jabodetabek.",
+      "content": "Hymne KMSGD Jabodetabek dan Mars KMSGD Jabodetabek dinyanyikan pada setiap kegiatan resmi organisasi. Audio belum tersedia pada sumber publik.",
+      "seoTitle": "Hymne & Mars",
+      "metaDescription": "Hymne dan Mars KMSGD Jabodetabek."
     }
   ],
   "articles": [],
@@ -172,6 +181,126 @@
       {
         "label": "TikTok",
         "url": "https://www.tiktok.com/@kmsgd.jabodetabek"
+      }
+    ]
+  },
+  "navigation": {
+    "header": [
+      {
+        "label": "Beranda",
+        "url": "/",
+        "children": []
+      },
+      {
+        "label": "Tentang",
+        "url": "/profil",
+        "children": [
+          {
+            "label": "Profil",
+            "url": "/profil",
+            "children": []
+          },
+          {
+            "label": "Struktur Organisasi",
+            "url": "/struktur",
+            "children": []
+          },
+          {
+            "label": "Departemen",
+            "url": "/departemen",
+            "children": []
+          },
+          {
+            "label": "Badan Khusus",
+            "url": "/badan-khusus",
+            "children": []
+          },
+          {
+            "label": "Demisioner",
+            "url": "/demisioner",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Kegiatan",
+        "url": "/kegiatan",
+        "children": [
+          {
+            "label": "Agenda Kegiatan",
+            "url": "/kegiatan",
+            "children": []
+          },
+          {
+            "label": "Artikel",
+            "url": "/artikel",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Pengumuman",
+        "url": "/pengumuman",
+        "children": []
+      },
+      {
+        "label": "Galeri",
+        "url": "/galeri",
+        "children": []
+      },
+      {
+        "label": "Kontak",
+        "url": "/kontak",
+        "children": []
+      }
+    ],
+    "footer-organisasi": [
+      {
+        "label": "Sejarah",
+        "url": "/sejarah",
+        "children": []
+      },
+      {
+        "label": "Visi & Misi",
+        "url": "/visi-misi",
+        "children": []
+      },
+      {
+        "label": "Struktur Organisasi",
+        "url": "/struktur",
+        "children": []
+      },
+      {
+        "label": "Hymne & Mars",
+        "url": "/hymne",
+        "children": []
+      }
+    ],
+    "footer-terhubung": [
+      {
+        "label": "kmsgd.jabodetabek@gmail.com",
+        "url": "mailto:kmsgd.jabodetabek@gmail.com",
+        "children": []
+      },
+      {
+        "label": "+62 812-3456-7890",
+        "url": "https://wa.me/6281234567890",
+        "children": []
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kmsgd.jabodetabek",
+        "children": []
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@kmsgdjabodetabek",
+        "children": []
+      },
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@kmsgd.jabodetabek",
+        "children": []
       }
     ]
   }

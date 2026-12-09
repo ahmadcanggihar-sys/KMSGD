@@ -22,6 +22,8 @@ DNS: keep Namecheap BasicDNS and preserve all MX, SPF, DKIM and DMARC records. R
 
 Do not change nameservers unless the full mail record set is migrated first. After DNS resolves, enable AutoSSL in cPanel and force HTTPS.
 
+See `docs/laravel-cms-deployment.md` for the Laravel/Filament application, MySQL, rewrites, migrations and admin setup.
+
 ## Final architecture
 
 - Public website: React + TypeScript + Vite.

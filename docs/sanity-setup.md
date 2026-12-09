@@ -1,4 +1,7 @@
-# Sanity CMS Setup
+# Sanity CMS Setup (deprecated)
+
+Sanity is not used in the current deployment. The live CMS is Laravel/Filament; see `docs/admin-guide.md` and `docs/laravel-cms-deployment.md`. This file is retained for reference only.
+
 
 The public website is a static Vite build on Namecheap. Sanity Studio is the editing UI; Sanity hosts it, so no PHP or Node runtime is needed on Namecheap.
 

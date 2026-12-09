@@ -2,33 +2,37 @@
 
 Updated: 2026-12-09
 
-## Current implementation
+## Live systems
 
-- Standalone React 18 + TypeScript + Vite 6 public website under `resources/js`.
-- React Router routes with SPA fallback in `public/.htaccess` and `public/_redirects`.
-- Reference preview content imported into `resources/js/content-fallback.json` (profile, founders, metrics, registration, contact, social links).
-- Founder portraits and logo extracted from the reference preview into `public/images`.
-- Home, navigation, footer, contact page and 404 aligned with the reference preview.
-- Sanity Studio source and validated schemas under `sanity/`.
-- Build-time Sanity published-content query in `scripts/build-content.mjs`.
-- FTPS deployment script at `scripts/deploy-ftp.mjs` (`npm run deploy:ftp`).
+- Public site: `https://kmsgd.online` (React/Vite, static, HTTPS).
+- Admin: `https://kmsgd.online/admin/login` (Laravel 13 + Filament 5, MySQL).
+- API: `https://kmsgd.online/api/v1/site` (published content only).
+- Hosting: Namecheap Stellar, `server376.web-hosting.com`, PHP 8.4.28.
+- DNS: apex A to `162.213.251.89`; `www` CNAME to apex.
+- TLS: certificate valid for `kmsgd.online` and `www.kmsgd.online`.
 
-## Deployment state
+## Content management
 
-- Live at `https://kmsgd.online` on Namecheap Stellar hosting (`server376.web-hosting.com`, IP `162.213.251.89`).
-- `www.kmsgd.online` redirects to the canonical apex; HTTP redirects to HTTPS.
-- SSL certificate issued for `kmsgd.online` and `www.kmsgd.online`, installed and verified.
-- DNS parking records replaced with the hosting A record and CNAME; SPF TXT preserved.
+- Site settings, homepage, static pages, articles, announcements, activities, founders, leadership, departments, special bodies, former leadership, gallery, media and navigation are editable in Filament.
+- Header and footer navigation come from the `navigation_items` table.
+- Kegiatan is a parent menu with `Agenda Kegiatan` and `Artikel`.
+- Articles are published at `/artikel`; article detail renders the stored body content.
+- The public site fetches live content after load; no rebuild is needed for content edits.
 
-## Remaining work
+## Verified
 
-- Sanity project ID, dataset and administrator login are not connected. The live site currently uses the approved fallback content JSON.
-- No Laravel/Filament admin is deployed; the public site is static.
-- GitHub repository push and CI are not configured.
-- The reference preview shows `0+ Anggota Aktif`; replace it with a verified membership count when available.
+- Admin login succeeds.
+- Creating an article through the database/API flow appears at `/artikel` and `/artikel/{slug}`.
+- Navigation API returns the CMS menu tree.
+- Public fallback remains available if the API is unreachable.
+- Typecheck and production build pass.
 
-## Acceptance rule
+## Remaining
 
-The public website is live and verified at `https://kmsgd.online` with HTTPS and correct `www` redirect. CMS-managed publishing remains outstanding until Sanity is connected and a publish-to-deploy workflow is verified.
+- Change the initial administrator password from the profile page.
+- Review placeholder data inherited from the preview: `0+ Anggota Aktif`, `+62 812-3456-7890`, and `Jl. Margonda Raya No. 100, Depok`.
+- Upload real photos/media and attach them to albums/articles.
+- Sanity source remains in the repository but is not used.
+- GitHub CI does not deploy the Laravel app or database automatically.
 
 No payment functionality is included.

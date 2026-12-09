@@ -2,11 +2,13 @@ import fallback from '../content-fallback.json'
 
 export type ImageValue = { asset?: { url?: string | null }; url?: string | null; alt?: string | null; caption?: string | null; photographer?: string | null }
 export type Metric = { label: string; value: string }
-export type CardItem = { title: string; slug?: string; excerpt?: string | null; description?: string | null; publishedAt?: string | null; image?: ImageValue | null; href?: string }
+export type CardItem = { title: string; slug?: string; excerpt?: string | null; description?: string | null; content?: string | null; publishedAt?: string | null; image?: ImageValue | null; href?: string }
 export type StaticPage = { title: string; slug: string; eyebrow?: string | null; excerpt?: string | null; content?: string | null; seoTitle?: string | null; metaDescription?: string | null }
 export type Member = { name: string; bio?: string | null; position?: string | null; department?: string | null; period?: string | null; image?: ImageValue | null }
 export type Department = { name: string; description?: string | null; programs?: string | null; members?: string[] }
 export type GalleryAlbum = { title: string; description?: string | null; coverImage?: ImageValue | null; images?: ImageValue[] }
+export type NavItem = { label: string; url: string; children?: NavItem[] }
+export type Navigation = { header?: NavItem[]; 'footer-organisasi'?: NavItem[]; 'footer-terhubung'?: NavItem[] }
 
 export type SiteContent = {
   settings: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; address?: string | null; registrationUrl?: string | null; socialLinks?: { label: string; url: string }[] }
@@ -21,6 +23,7 @@ export type SiteContent = {
   gallery: GalleryAlbum[]
   registration: { title?: string | null; description?: string | null; url?: string | null }
   contact: { email?: string | null; whatsapp?: string | null; address?: string | null; socialLinks?: { label: string; url: string }[] }
+  navigation?: Navigation
 }
 
 export const emptyContent = fallback as SiteContent

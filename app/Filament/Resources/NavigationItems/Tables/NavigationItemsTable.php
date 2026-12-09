@@ -18,33 +18,34 @@ class NavigationItemsTable
     {
         return $table
             ->columns([
-                TextColumn::make('parent_id')
-                    ->numeric()
+                TextColumn::make('parent.label')
+                    ->label('Induk')
+                    ->placeholder('—')
                     ->sortable(),
                 TextColumn::make('label')
+                    ->label('Label')
                     ->searchable(),
                 TextColumn::make('url')
+                    ->label('URL')
                     ->searchable(),
                 TextColumn::make('location')
+                    ->label('Lokasi')
+                    ->badge()
                     ->searchable(),
                 TextColumn::make('sort_order')
+                    ->label('Urutan')
                     ->numeric()
                     ->sortable(),
                 IconColumn::make('is_visible')
+                    ->label('Tampil')
                     ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('deleted_at')
+                    ->label('Diperbarui')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('sort_order')
             ->filters([
                 TrashedFilter::make(),
             ])

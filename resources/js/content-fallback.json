@@ -7,18 +7,36 @@
     "address": "Jl. Margonda Raya No. 100, Depok, Jawa Barat, Indonesia 16424",
     "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfe6zDaBdzQFCyMfCg0jaDJH427YSm5CGLwaPXrYksx4_BMXg/viewform?usp=dialog",
     "socialLinks": [
-      { "label": "Instagram", "url": "https://www.instagram.com/kmsgd.jabodetabek" },
-      { "label": "YouTube", "url": "https://www.youtube.com/@kmsgdjabodetabek" },
-      { "label": "TikTok", "url": "https://www.tiktok.com/@kmsgd.jabodetabek" }
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kmsgd.jabodetabek"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@kmsgdjabodetabek"
+      },
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@kmsgd.jabodetabek"
+      }
     ]
   },
   "homepage": {
     "heroTitle": "Keluarga Mahasiswa Sunan Gunung Djati Jabodetabek",
     "heroDescription": "Wadah silaturahmi, kolaborasi, dan pengembangan diri bagi mahasiswa Sunan Gunung Djati di kawasan metropolitan Jabodetabek.",
     "metrics": [
-      { "label": "Anggota Aktif", "value": "0+" },
-      { "label": "Program Kegiatan", "value": "50+" },
-      { "label": "Tahun Berdiri", "value": "15+" }
+      {
+        "label": "Anggota Aktif",
+        "value": "0+"
+      },
+      {
+        "label": "Program Kegiatan",
+        "value": "50+"
+      },
+      {
+        "label": "Tahun Berdiri",
+        "value": "15+"
+      }
     ],
     "quote": "Al-Fatihah untuk para pendiri yang telah berpulang. Jasa mu abadi dalam sanubari kami."
   },
@@ -58,6 +76,15 @@
       "content": "Hymne KMSGD Jabodetabek dan Mars KMSGD Jabodetabek dinyanyikan pada setiap kegiatan resmi organisasi. Audio belum tersedia pada sumber publik.",
       "seoTitle": "Hymne & Mars",
       "metaDescription": "Hymne dan Mars KMSGD Jabodetabek."
+    },
+    {
+      "title": "Hymne & Mars",
+      "slug": "mars",
+      "eyebrow": "TENTANG KAMI",
+      "excerpt": "Hymne dan Mars KMSGD Jabodetabek.",
+      "content": "Hymne KMSGD Jabodetabek dan Mars KMSGD Jabodetabek dinyanyikan pada setiap kegiatan resmi organisasi. Audio belum tersedia pada sumber publik.",
+      "seoTitle": "Hymne & Mars",
+      "metaDescription": "Hymne dan Mars KMSGD Jabodetabek."
     }
   ],
   "articles": [],
@@ -74,32 +101,62 @@
     {
       "name": "Achmadi",
       "bio": "Pendiri Utama · 1928–1962",
-      "image": { "asset": { "url": "/images/founder-achmadi.webp" }, "alt": "Potret Achmadi" }
+      "image": {
+        "asset": {
+          "url": "/images/founder-achmadi.webp"
+        },
+        "alt": "Potret Achmadi"
+      }
     },
     {
       "name": "Dr Priguna Sidharta",
       "bio": "Dewan Pendiri · 1928–1950",
-      "image": { "asset": { "url": "/images/founder-priguna-sidharta.webp" }, "alt": "Potret Dr Priguna Sidharta" }
+      "image": {
+        "asset": {
+          "url": "/images/founder-priguna-sidharta.webp"
+        },
+        "alt": "Potret Dr Priguna Sidharta"
+      }
     },
     {
       "name": "Machmud Pasha",
       "bio": "Dewan Pendiri · 1928–1955",
-      "image": { "asset": { "url": "/images/founder-machmud-pasha.webp" }, "alt": "Potret Machmud Pasha" }
+      "image": {
+        "asset": {
+          "url": "/images/founder-machmud-pasha.webp"
+        },
+        "alt": "Potret Machmud Pasha"
+      }
     },
     {
       "name": "Moh. Matsna HS",
       "bio": "Dewan Pendiri · 1928–1968",
-      "image": { "asset": { "url": "/images/founder-matsna-hs.webp" }, "alt": "Potret Moh. Matsna HS" }
+      "image": {
+        "asset": {
+          "url": "/images/founder-matsna-hs.webp"
+        },
+        "alt": "Potret Moh. Matsna HS"
+      }
     },
     {
       "name": "Soeparno",
       "bio": "Dewan Pendiri · 1928–1968",
-      "image": { "asset": { "url": "/images/founder-soeparno.webp" }, "alt": "Potret Soeparno" }
+      "image": {
+        "asset": {
+          "url": "/images/founder-soeparno.webp"
+        },
+        "alt": "Potret Soeparno"
+      }
     },
     {
       "name": "Surya Darma",
       "bio": "Dewan Pendiri · 1928–1968",
-      "image": { "asset": { "url": "/images/founder-surya-darma.webp" }, "alt": "Potret Surya Darma" }
+      "image": {
+        "asset": {
+          "url": "/images/founder-surya-darma.webp"
+        },
+        "alt": "Potret Surya Darma"
+      }
     }
   ],
   "gallery": [],
@@ -113,9 +170,138 @@
     "whatsapp": "6281234567890",
     "address": "Jl. Margonda Raya No. 100, Depok, Jawa Barat, Indonesia 16424",
     "socialLinks": [
-      { "label": "Instagram", "url": "https://www.instagram.com/kmsgd.jabodetabek" },
-      { "label": "YouTube", "url": "https://www.youtube.com/@kmsgdjabodetabek" },
-      { "label": "TikTok", "url": "https://www.tiktok.com/@kmsgd.jabodetabek" }
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kmsgd.jabodetabek"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@kmsgdjabodetabek"
+      },
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@kmsgd.jabodetabek"
+      }
+    ]
+  },
+  "navigation": {
+    "header": [
+      {
+        "label": "Beranda",
+        "url": "/",
+        "children": []
+      },
+      {
+        "label": "Tentang",
+        "url": "/profil",
+        "children": [
+          {
+            "label": "Profil",
+            "url": "/profil",
+            "children": []
+          },
+          {
+            "label": "Struktur Organisasi",
+            "url": "/struktur",
+            "children": []
+          },
+          {
+            "label": "Departemen",
+            "url": "/departemen",
+            "children": []
+          },
+          {
+            "label": "Badan Khusus",
+            "url": "/badan-khusus",
+            "children": []
+          },
+          {
+            "label": "Demisioner",
+            "url": "/demisioner",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Kegiatan",
+        "url": "/kegiatan",
+        "children": [
+          {
+            "label": "Agenda Kegiatan",
+            "url": "/kegiatan",
+            "children": []
+          },
+          {
+            "label": "Artikel",
+            "url": "/artikel",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Pengumuman",
+        "url": "/pengumuman",
+        "children": []
+      },
+      {
+        "label": "Galeri",
+        "url": "/galeri",
+        "children": []
+      },
+      {
+        "label": "Kontak",
+        "url": "/kontak",
+        "children": []
+      }
+    ],
+    "footer-organisasi": [
+      {
+        "label": "Sejarah",
+        "url": "/sejarah",
+        "children": []
+      },
+      {
+        "label": "Visi & Misi",
+        "url": "/visi-misi",
+        "children": []
+      },
+      {
+        "label": "Struktur Organisasi",
+        "url": "/struktur",
+        "children": []
+      },
+      {
+        "label": "Hymne & Mars",
+        "url": "/hymne",
+        "children": []
+      }
+    ],
+    "footer-terhubung": [
+      {
+        "label": "kmsgd.jabodetabek@gmail.com",
+        "url": "mailto:kmsgd.jabodetabek@gmail.com",
+        "children": []
+      },
+      {
+        "label": "+62 812-3456-7890",
+        "url": "https://wa.me/6281234567890",
+        "children": []
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kmsgd.jabodetabek",
+        "children": []
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@kmsgdjabodetabek",
+        "children": []
+      },
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@kmsgd.jabodetabek",
+        "children": []
+      }
     ]
   }
 }

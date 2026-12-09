@@ -3,32 +3,38 @@
 ## Public website
 
 - React 18 + TypeScript + Vite 6.
-- Tailwind CSS and the existing dark/gold visual system.
-- React Router with an Apache SPA fallback in `public/.htaccess` (plus `_redirects` for other static hosts).
-- `scripts/build-content.mjs` reads published Sanity documents during the production build and writes generated content JSON. Without a Sanity project it writes the approved fallback content.
-- No browser write token, Sanity mutation client or backend runtime is included.
+- Tailwind CSS and the dark/gold visual system.
+- React Router with SPA fallbacks in `static/.htaccess` (Apache) and `_redirects`.
+- `app.tsx` fetches `GET /api/v1/site` at runtime and replaces the build-time fallback. Edits in the admin do not require a rebuild.
+- `resources/js/content-fallback.json` is the initial/offline content and mirrors the approved preview content.
+- Build output is static and served from `public_html`.
 
 ## CMS
 
-- Sanity Studio source under `sanity/`.
-- Sanity Content Lake stores public organizational content and Sanity assets store images/media.
-- Schemas cover settings, homepage, static pages, articles, announcements, activities, contact, registration, founders, leadership, departments, special bodies, former leadership and gallery albums.
-- Editorial queries filter `status == "published"`; drafts are excluded from public builds.
+- Laravel 13 + Filament 5 at `/admin`.
+- MySQL database on the Namecheap account.
+- Filament resources for site settings, homepage settings, static pages, articles, announcements, activities, categories, tags, founders, leadership, departments, special bodies, former leadership, gallery albums, media and navigation.
+- Published content is exposed through `App\Http\Controllers\Api\V1\SiteController` at `/api/v1/site`.
+- Articles, announcements and activities are filtered by published status and publication date.
+- Images use the `public` disk and `/storage/...` URLs.
 
-## Hosting and publishing
+## Hosting and layout
 
-- Namecheap Stellar shared hosting serves the Vite `dist/` output at `https://kmsgd.online`.
-- Uploads use FTPS through `scripts/deploy-ftp.mjs` (`npm run deploy:ftp`).
-- GitHub repository `ahmadcanggihar-sys/KMSGD` is the intended source of truth; the initial local commit exists but has not been pushed.
-- DNS uses Namecheap BasicDNS: `@` A to the hosting IP and `www` CNAME to the apex. The SSL certificate covers both names.
-- Until Sanity is connected, publishing is a rebuild plus `npm run deploy:ftp`. Once Sanity is configured, a webhook or manual redeploy can rebuild from published content.
-- Namecheap remains registrar and DNS provider.
+- Namecheap Stellar shared hosting, `server376.web-hosting.com`, account IP `162.213.251.89`.
+- Public document root: `/home/kmsguoal/public_html`.
+- Laravel application: `/home/kmsguoal/kmsgd-cms` (outside the webroot).
+- Laravel entry point: `/home/kmsguoal/public_html/cms/index.php`.
+- Root `.htaccess` rewrites `/admin`, `/api`, `/livewire`, and `/livewire-*` to the Laravel entry point; all other non-file requests fall back to the React `index.html`.
+- Filament assets are copied to `/css/filament`, `/js/filament`, and `/fonts/filament`.
+- `public_html/storage` links to `storage/app/public`.
+- DNS: apex A record to the hosting IP and `www` CNAME to `kmsgd.online`.
+- TLS: SSL certificate for `kmsgd.online` and `www.kmsgd.online`; HTTP and `www` redirect to `https://kmsgd.online`.
 
 ## Security invariants
 
-1. Sanity write access exists only in the authenticated Studio; no write token ships to the browser.
-2. The website queries generated published content only; drafts are not bundled.
-3. `.env`, `.deploy.env`, tokens, deploy hooks and account credentials remain outside Git.
-4. Build environment variables contain only the public Sanity project ID, dataset and API version.
-5. The public dataset must not contain confidential membership records, passwords or private personal data.
+1. `/admin` is protected by Filament authentication and the `super_admin` role.
+2. The API exposes only published public content; drafts are excluded.
+3. `.env`, `.deploy.env`, `.cms.env`, tokens and database credentials remain outside Git and outside the webroot.
+4. Database sessions are not used; file sessions live under `storage/framework/sessions`.
+5. Uploaded media is limited to images, video, audio and PDF through the Media resource.
 6. No payment gateways, checkout, shopping carts, subscriptions, billing or transaction workflows exist.

@@ -27,3 +27,4 @@ deploy/
 
 # Local runtime database
 /database/*.sqlite
+.cms.env

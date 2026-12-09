@@ -1,7 +1,7 @@
 import { Menu, X } from 'lucide-react'
 import { useState, type PropsWithChildren } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { safeExternalUrl } from '../../lib/content'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { safeExternalUrl, type NavItem, type Navigation } from '../../lib/content'
 
 type SiteLayoutProps = PropsWithChildren<{
   siteName?: string
@@ -9,15 +9,68 @@ type SiteLayoutProps = PropsWithChildren<{
   email?: string | null
   whatsapp?: string | null
   socialLinks?: { label: string; url: string }[]
+  navigation?: Navigation
 }>
 
 const navClass = ({ isActive }: { isActive: boolean }) => isActive ? 'active' : undefined
 
-export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', description, email, whatsapp, socialLinks = [] }: SiteLayoutProps) {
+const fallbackHeader: NavItem[] = [
+  { label: 'Beranda', url: '/' },
+  { label: 'Tentang', url: '/profil', children: [
+    { label: 'Profil', url: '/profil' },
+    { label: 'Struktur Organisasi', url: '/struktur' },
+    { label: 'Departemen', url: '/departemen' },
+    { label: 'Badan Khusus', url: '/badan-khusus' },
+    { label: 'Demisioner', url: '/demisioner' },
+  ] },
+  { label: 'Kegiatan', url: '/kegiatan', children: [
+    { label: 'Agenda Kegiatan', url: '/kegiatan' },
+    { label: 'Artikel', url: '/artikel' },
+  ] },
+  { label: 'Pengumuman', url: '/pengumuman' },
+  { label: 'Galeri', url: '/galeri' },
+  { label: 'Kontak', url: '/kontak' },
+]
+
+function HeaderNav({ items, closeMenu }: { items: NavItem[]; closeMenu: () => void }) {
+  const location = useLocation()
+
+  return <>{items.map((item) => item.children?.length
+    ? <details className="desktop-about nav-dropdown" key={item.label}>
+        <summary className={item.children.some((child) => child.url === location.pathname) ? 'active' : undefined}>{item.label}</summary>
+        <div className="about-menu">
+          {item.children.map((child) => <NavLink key={`${item.label}-${child.label}`} to={child.url} className={navClass} onClick={closeMenu}>{child.label}</NavLink>)}
+        </div>
+      </details>
+    : <NavLink key={item.label} to={item.url} end={item.url === '/'} className={navClass} onClick={closeMenu}>{item.label}</NavLink>)}</>
+}
+
+function FooterLink({ item }: { item: NavItem }) {
+  const external = /^(https?:|mailto:|tel:)/i.test(item.url)
+  if (external) return <a href={safeExternalUrl(item.url) ?? '#'} target={item.url.startsWith('http') ? '_blank' : undefined} rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}>{item.label}</a>
+  return <Link to={item.url}>{item.label}</Link>
+}
+
+export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', description, email, whatsapp, socialLinks = [], navigation }: SiteLayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   const digits = whatsapp?.replace(/\D/g, '') ?? ''
   const chatHref = digits ? `https://wa.me/${digits}` : '/kontak'
+  const header = navigation?.header?.length ? navigation.header : fallbackHeader
+  const footerOrganisasi = navigation?.['footer-organisasi'] ?? []
+  const footerTerhubung = navigation?.['footer-terhubung'] ?? []
+
+  const fallbackOrganisasi: NavItem[] = [
+    { label: 'Sejarah', url: '/sejarah' },
+    { label: 'Visi & Misi', url: '/visi-misi' },
+    { label: 'Struktur Organisasi', url: '/struktur' },
+    { label: 'Hymne & Mars', url: '/hymne' },
+  ]
+  const fallbackTerhubung: NavItem[] = [
+    ...(email ? [{ label: email, url: `mailto:${email}` }] : []),
+    ...(digits ? [{ label: `+${digits.replace(/^62/, '62 ').replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3')}`, url: `https://wa.me/${digits}` }] : []),
+    ...socialLinks.map((social) => ({ label: social.label, url: social.url })),
+  ]
 
   return <>
     <a className="skip" href="#content">Lewati ke konten</a>
@@ -27,18 +80,7 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
         <span>KMSGD <strong>JABODETABEK</strong></span>
       </Link>
       <nav className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Navigasi utama">
-        <NavLink to="/" end className={navClass} onClick={closeMenu}>Beranda</NavLink>
-      <details className="desktop-about"><summary>Tentang</summary><div className="about-menu">
-        <NavLink to="/profil" className={navClass} onClick={closeMenu}>Profil</NavLink>
-        <NavLink to="/struktur" className={navClass} onClick={closeMenu}>Struktur Organisasi</NavLink>
-        <NavLink to="/departemen" className={navClass} onClick={closeMenu}>Departemen</NavLink>
-        <NavLink to="/badan-khusus" className={navClass} onClick={closeMenu}>Badan Khusus</NavLink>
-        <NavLink to="/demisioner" className={navClass} onClick={closeMenu}>Demisioner</NavLink>
-      </div></details>
-        <NavLink to="/kegiatan" className={navClass} onClick={closeMenu}>Kegiatan</NavLink>
-        <NavLink to="/pengumuman" className={navClass} onClick={closeMenu}>Pengumuman</NavLink>
-        <NavLink to="/galeri" className={navClass} onClick={closeMenu}>Galeri</NavLink>
-        <NavLink to="/kontak" className={navClass} onClick={closeMenu}>Kontak</NavLink>
+        <HeaderNav items={header} closeMenu={closeMenu} />
       </nav>
       <button className="nav-toggle" type="button" aria-label={menuOpen ? 'Tutup navigasi' : 'Buka navigasi'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
     </div></header>
@@ -52,16 +94,11 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
       </div>
       <div>
         <h3>Organisasi</h3>
-        <Link to="/sejarah">Sejarah</Link>
-        <Link to="/visi-misi">Visi &amp; Misi</Link>
-        <Link to="/struktur">Struktur Organisasi</Link>
-        <Link to="/hymne">Hymne &amp; Mars</Link>
+        {(footerOrganisasi.length ? footerOrganisasi : fallbackOrganisasi).map((item) => <FooterLink key={item.label} item={item} />)}
       </div>
       <div>
         <h3>Terhubung</h3>
-        {email && <a href={`mailto:${email}`}>{email}</a>}
-        {digits && <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer">+{digits.replace(/^62/, '62 ').replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3')}</a>}
-        {socialLinks.map((social) => <a key={social.label} href={safeExternalUrl(social.url) ?? '#'} target="_blank" rel="noopener noreferrer">{social.label}</a>)}
+        {(footerTerhubung.length ? footerTerhubung : fallbackTerhubung).map((item) => <FooterLink key={item.label} item={item} />)}
       </div>
     </div><div className="footer-bottom">© {new Date().getFullYear()} {siteName}</div></footer>
   </>

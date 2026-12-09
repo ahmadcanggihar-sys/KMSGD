@@ -34,7 +34,7 @@ export default function Home({ content }: Props) {
   const titleTail = cut > 0 ? title.slice(cut + 1) : ''
   const galleryImages = content.gallery.flatMap((album) => album.images ?? []).slice(0, 4)
 
-  return <SiteLayout {...settings}><Seo title={settings.siteName} description={homepage.heroDescription ?? settings.description} />
+  return <SiteLayout {...settings} navigation={content.navigation}><Seo title={settings.siteName} description={homepage.heroDescription ?? settings.description} />
     <section className="hero" aria-labelledby="hero-title">
       <span className="eyebrow">KELUARGA MAHASISWA SUNAN GUNUNG DJATI</span>
       <h1 id="hero-title">{titleLead}{titleTail && <><br /><span className="gold-text">{titleTail}</span></>}</h1>
