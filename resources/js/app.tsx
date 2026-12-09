@@ -13,6 +13,7 @@ import Gallery from './Pages/Public/Gallery'
 import Home from './Pages/Public/Home'
 import ListingPage from './Pages/Public/ListingPage'
 import NotFound from './Pages/Public/NotFound'
+import PostDetail from './Pages/Public/PostDetail'
 import Structure from './Pages/Public/Structure'
 import '../css/app.css'
 
@@ -26,6 +27,16 @@ function CmsPage({ slug, content, siteProps }: { slug: string; content: SiteCont
 function DynamicCmsPage({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
   const { slug } = useParams()
   return <CmsPage slug={slug ?? ''} content={content} siteProps={siteProps} />
+}
+
+function ActivityRoute({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+  const { slug } = useParams()
+  return <PostDetail item={content.activities.find((item) => item.slug === slug)} kind="kegiatan" siteProps={siteProps} />
+}
+
+function AnnouncementRoute({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+  const { slug } = useParams()
+  return <PostDetail item={content.announcements.find((item) => item.slug === slug)} kind="pengumuman" siteProps={siteProps} />
 }
 
 function TentangPage({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
@@ -63,10 +74,12 @@ function App() {
 
   return <BrowserRouter><Routes>
     <Route path="/" element={<Home content={content} />} />
-    <Route path="/artikel" element={<ListingPage title="Berita dan Artikel" eyebrow="WAWASAN" description="Tulisan dan kabar yang diterbitkan melalui CMS." items={content.articles} emptyTitle="Belum ada artikel" siteProps={siteProps} />} />
+    <Route path="/artikel" element={<ListingPage title="Berita dan Artikel" eyebrow="WAWASAN" description="Tulisan dan kabar yang diterbitkan melalui CMS." items={content.articles} emptyTitle="Belum ada artikel" kind="artikel" siteProps={siteProps} />} />
     <Route path="/artikel/:slug" element={<ArticleRoute content={content} siteProps={siteProps} />} />
-    <Route path="/kegiatan" element={<ListingPage title="Kegiatan Kami" eyebrow="AGENDA" description="Agenda kegiatan yang diterbitkan melalui CMS." items={content.activities} emptyTitle="Belum ada kegiatan" siteProps={siteProps} />} />
-    <Route path="/pengumuman" element={<ListingPage title="Pengumuman" eyebrow="INFORMASI RESMI" description="Informasi resmi yang diterbitkan melalui CMS." items={content.announcements} emptyTitle="Belum ada pengumuman" siteProps={siteProps} />} />
+    <Route path="/kegiatan" element={<ListingPage title="Kegiatan Kami" eyebrow="AGENDA" description="Agenda kegiatan yang diterbitkan melalui CMS." items={content.activities} emptyTitle="Belum ada kegiatan" kind="kegiatan" siteProps={siteProps} />} />
+    <Route path="/kegiatan/:slug" element={<ActivityRoute content={content} siteProps={siteProps} />} />
+    <Route path="/pengumuman/:slug" element={<AnnouncementRoute content={content} siteProps={siteProps} />} />
+    <Route path="/pengumuman" element={<ListingPage title="Pengumuman" eyebrow="INFORMASI RESMI" description="Informasi resmi yang diterbitkan melalui CMS." items={content.announcements} emptyTitle="Belum ada pengumuman" kind="pengumuman" siteProps={siteProps} />} />
     <Route path="/profil" element={<CmsPage slug="profil" content={content} siteProps={siteProps} />} />
     <Route path="/sejarah" element={<CmsPage slug="sejarah" content={content} siteProps={siteProps} />} />
     <Route path="/visi-misi" element={<CmsPage slug="visi-misi" content={content} siteProps={siteProps} />} />

@@ -11,7 +11,7 @@ type Props = { content: SiteContent }
 function EmptyState({ title, description }: { title: string; description: string }) { return <div className="empty-state"><span className="empty-mark" aria-hidden="true">—</span><h3>{title}</h3><p>{description}</p></div> }
 function Cards({ items, kind, emptyTitle, emptyDescription }: { items: CardItem[]; kind: 'artikel' | 'kegiatan' | 'pengumuman'; emptyTitle: string; emptyDescription: string }) {
   if (!items.length) return <EmptyState title={emptyTitle} description={emptyDescription} />
-  return <div className="content-cards">{items.slice(0, 3).map((item) => <article className="content-card" key={`${kind}-${item.slug ?? item.title}`}><MediaThumb item={item} /><h3>{item.title}</h3><p>{item.excerpt ?? item.description}</p><Link to={`/${kind}`}>Baca selengkapnya</Link></article>)}</div>
+  return <div className="content-cards">{items.slice(0, 3).map((item) => <article className="content-card" key={`${kind}-${item.slug ?? item.title}`}><MediaThumb item={item} /><h3>{item.title}</h3><p>{item.excerpt ?? item.description}</p><Link to={item.slug ? `/${kind}/${item.slug}` : `/${kind}`}>Baca selengkapnya</Link></article>)}</div>
 }
 
 function FounderGrid({ items }: { items: Member[] }) {
