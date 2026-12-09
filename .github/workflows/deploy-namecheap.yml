@@ -38,8 +38,9 @@ jobs:
           set ftp:ssl-allow no
           set ftp:passive-mode true
           set ftp:list-options -a
-          mirror -R --exclude-glob index.html --exclude-glob .htaccess dist/ ./
-          put dist/.htaccess .htaccess
-          put dist/index.html index.html
+          lcd dist
+          mirror -R --exclude-glob index.html --exclude-glob .htaccess ./ ./
+          put .htaccess .htaccess
+          put index.html index.html
           bye
           LFTP
