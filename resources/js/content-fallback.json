@@ -284,33 +284,6 @@
         "url": "/hymne",
         "children": []
       }
-    ],
-    "footer-terhubung": [
-      {
-        "label": "kmsgd.jabodetabek@gmail.com",
-        "url": "mailto:kmsgd.jabodetabek@gmail.com",
-        "children": []
-      },
-      {
-        "label": "+62 812-3456-7890",
-        "url": "https://wa.me/6281234567890",
-        "children": []
-      },
-      {
-        "label": "Instagram",
-        "url": "https://www.instagram.com/kmsgd.jabodetabek",
-        "children": []
-      },
-      {
-        "label": "YouTube",
-        "url": "https://www.youtube.com/@kmsgdjabodetabek",
-        "children": []
-      },
-      {
-        "label": "TikTok",
-        "url": "https://www.tiktok.com/@kmsgd.jabodetabek",
-        "children": []
-      }
     ]
   }
 }

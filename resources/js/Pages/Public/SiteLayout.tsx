@@ -59,7 +59,6 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
   const chatHref = digits ? `https://wa.me/${digits}` : '/kontak'
   const header = navigation?.header?.length ? navigation.header : fallbackHeader
   const footerOrganisasi = navigation?.['footer-organisasi'] ?? []
-  const footerTerhubung = navigation?.['footer-terhubung'] ?? []
 
   const fallbackOrganisasi: NavItem[] = [
     { label: 'Sejarah', url: '/sejarah' },
@@ -67,7 +66,7 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
     { label: 'Struktur Organisasi', url: '/struktur' },
     { label: 'Hymne & Mars', url: '/hymne' },
   ]
-  const fallbackTerhubung: NavItem[] = [
+  const footerContact: NavItem[] = [
     ...(email ? [{ label: email, url: `mailto:${email}` }] : []),
     ...(digits ? [{ label: `+${digits.replace(/^62/, '62 ').replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3')}`, url: `https://wa.me/${digits}` }] : []),
     ...socialLinks.map((social) => ({ label: social.label, url: social.url })),
@@ -99,7 +98,7 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
       </div>
       <div>
         <h3>Terhubung</h3>
-        {(footerTerhubung.length ? footerTerhubung : fallbackTerhubung).map((item) => <FooterLink key={item.label} item={item} />)}
+        {footerContact.map((item) => <FooterLink key={item.label} item={item} />)}
       </div>
     </div><div className="footer-bottom">© {new Date().getFullYear()} {siteName}</div></footer>
   </>

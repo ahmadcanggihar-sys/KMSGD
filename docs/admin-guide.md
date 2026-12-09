@@ -43,7 +43,8 @@ Published articles appear at `/artikel`, at `/artikel/{slug}`, and under **Kegia
 
 Open **Navigation Item**.
 
-- **Location**: `header`, `footer-organisasi`, or `footer-terhubung`.
+- **Location**: `header` or `footer-organisasi`.
+- Footer **Terhubung** links (email, WhatsApp, social media) come from **Pengaturan Website -> Pengaturan**; edit `contact_email`, `contact_whatsapp`, and `social_links` there.
 - **Parent**: leave empty for a top-level item; choose a parent for a dropdown.
 - **URL**: `/artikel`, `/kegiatan`, `/profil`, `mailto:...`, or `https://...`.
 - **Sort order**: lower numbers appear first.

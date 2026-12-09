@@ -33,7 +33,6 @@ class NavigationItemForm
                 ->options([
                     'header' => 'Header',
                     'footer-organisasi' => 'Footer — Organisasi',
-                    'footer-terhubung' => 'Footer — Terhubung',
                 ])
                 ->required()
                 ->default('header'),
