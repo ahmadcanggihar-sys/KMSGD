@@ -21,6 +21,12 @@ class ActivityResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Activity::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Kegiatan";
+    protected static ?string $navigationLabel = "Kegiatan";
+    protected static ?int $navigationSort = 10;
+    protected static ?string $modelLabel = "Kegiatan";
+    protected static ?string $pluralModelLabel = "Kegiatan";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

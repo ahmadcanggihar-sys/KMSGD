@@ -19,6 +19,12 @@ class AuditLogResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = AuditLog::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Sistem";
+    protected static ?string $navigationLabel = "Audit Log";
+    protected static ?int $navigationSort = 10;
+    protected static ?string $modelLabel = "Audit Log";
+    protected static ?string $pluralModelLabel = "Audit Log";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

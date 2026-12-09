@@ -19,6 +19,14 @@ class HomepageSectionResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = HomepageSection::class;
 
+    protected static bool $shouldRegisterNavigation = false;
+
+    protected static string|\UnitEnum|null $navigationGroup = "Pengaturan Website";
+    protected static ?string $navigationLabel = "Konten Beranda";
+    protected static ?int $navigationSort = 20;
+    protected static ?string $modelLabel = "Konten Beranda";
+    protected static ?string $pluralModelLabel = "Konten Beranda";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

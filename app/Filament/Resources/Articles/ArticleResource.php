@@ -21,6 +21,12 @@ class ArticleResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Article::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Kegiatan";
+    protected static ?string $navigationLabel = "Artikel";
+    protected static ?int $navigationSort = 30;
+    protected static ?string $modelLabel = "Artikel";
+    protected static ?string $pluralModelLabel = "Artikel";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

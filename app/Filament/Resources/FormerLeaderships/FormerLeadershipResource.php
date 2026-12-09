@@ -21,6 +21,12 @@ class FormerLeadershipResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = FormerLeadership::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Demisioner";
+    protected static ?int $navigationSort = 80;
+    protected static ?string $modelLabel = "Demisioner";
+    protected static ?string $pluralModelLabel = "Demisioner";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

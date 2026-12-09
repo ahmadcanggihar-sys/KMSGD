@@ -21,6 +21,12 @@ class MediaResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Media::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Galeri";
+    protected static ?string $navigationLabel = "Media Foto/Video";
+    protected static ?int $navigationSort = 20;
+    protected static ?string $modelLabel = "Media";
+    protected static ?string $pluralModelLabel = "Media";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

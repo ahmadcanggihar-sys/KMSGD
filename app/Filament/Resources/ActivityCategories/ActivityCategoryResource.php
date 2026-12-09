@@ -21,6 +21,12 @@ class ActivityCategoryResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = ActivityCategory::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Kegiatan";
+    protected static ?string $navigationLabel = "Kategori Kegiatan";
+    protected static ?int $navigationSort = 20;
+    protected static ?string $modelLabel = "Kategori Kegiatan";
+    protected static ?string $pluralModelLabel = "Kategori Kegiatan";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

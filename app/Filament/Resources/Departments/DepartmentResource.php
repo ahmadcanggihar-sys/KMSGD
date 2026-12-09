@@ -21,6 +21,12 @@ class DepartmentResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Department::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Departemen";
+    protected static ?int $navigationSort = 60;
+    protected static ?string $modelLabel = "Departemen";
+    protected static ?string $pluralModelLabel = "Departemen";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

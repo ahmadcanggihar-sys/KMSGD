@@ -19,6 +19,12 @@ class ContactMessageResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = ContactMessage::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Kontak";
+    protected static ?string $navigationLabel = "Pesan Masuk";
+    protected static ?int $navigationSort = 10;
+    protected static ?string $modelLabel = "Pesan";
+    protected static ?string $pluralModelLabel = "Pesan";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

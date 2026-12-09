@@ -21,6 +21,12 @@ class TagResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Tag::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Kegiatan";
+    protected static ?string $navigationLabel = "Tag Artikel";
+    protected static ?int $navigationSort = 50;
+    protected static ?string $modelLabel = "Tag";
+    protected static ?string $pluralModelLabel = "Tag";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

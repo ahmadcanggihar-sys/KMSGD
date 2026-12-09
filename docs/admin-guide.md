@@ -2,7 +2,32 @@
 
 Login: `https://kmsgd.online/admin/login`
 
-The dashboard stores content in MySQL. The public site reads `/api/v1/site` at runtime, so published edits appear after reload without rebuilding the site.
+The dashboard stores content in MySQL.
+
+## Dashboard menu
+
+The sidebar follows the public site navigation:
+
+- **Beranda** — dashboard
+- **Tentang** — Halaman Tentang, Pendiri, Struktur, Departemen, Badan Khusus, Demisioner
+- **Kegiatan** — Kegiatan, Kategori Kegiatan, Artikel, Kategori Artikel, Tag Artikel
+- **Pengumuman** — Pengumuman, Kategori Pengumuman
+- **Galeri** — Album Galeri, Media Foto/Video
+- **Kontak** — Pesan Masuk
+- **Pengaturan Website** — Pengaturan, Navigasi Website
+- **Sistem** — Audit Log
+
+The public site reads `/api/v1/site` at runtime, so published edits appear after reload without rebuilding the site.
+
+## Kegiatan
+
+1. Open **Kegiatan → Kegiatan → Buat**.
+2. Fill **Title**, **Slug**, **Excerpt**, **Content**, **Starts at**, **Location**.
+3. Under **Upload foto / video kegiatan**, upload a photo or video and wait for **Pengunggahan selesai**.
+4. The file is stored in Media automatically and becomes the activity cover.
+5. Set **Status = Published** and save.
+
+Published activities appear on `/kegiatan` and in the homepage **Fokus Kegiatan** section. Images render as photos; videos render as a video player.
 
 ## Articles
 

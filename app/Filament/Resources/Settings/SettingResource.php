@@ -19,6 +19,12 @@ class SettingResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Setting::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Pengaturan Website";
+    protected static ?string $navigationLabel = "Pengaturan";
+    protected static ?int $navigationSort = 10;
+    protected static ?string $modelLabel = "Pengaturan";
+    protected static ?string $pluralModelLabel = "Pengaturan";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

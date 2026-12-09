@@ -21,6 +21,12 @@ class LeadershipPeriodResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = LeadershipPeriod::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Periode Kepengurusan";
+    protected static ?int $navigationSort = 30;
+    protected static ?string $modelLabel = "Periode";
+    protected static ?string $pluralModelLabel = "Periode";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

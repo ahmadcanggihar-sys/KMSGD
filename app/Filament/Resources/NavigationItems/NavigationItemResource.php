@@ -21,6 +21,12 @@ class NavigationItemResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = NavigationItem::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Pengaturan Website";
+    protected static ?string $navigationLabel = "Navigasi Website";
+    protected static ?int $navigationSort = 30;
+    protected static ?string $modelLabel = "Navigasi";
+    protected static ?string $pluralModelLabel = "Navigasi";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

@@ -21,6 +21,12 @@ class FounderResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Founder::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Pendiri";
+    protected static ?int $navigationSort = 20;
+    protected static ?string $modelLabel = "Pendiri";
+    protected static ?string $pluralModelLabel = "Pendiri";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

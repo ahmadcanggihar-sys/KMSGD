@@ -21,6 +21,12 @@ class AnnouncementResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Announcement::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Pengumuman";
+    protected static ?string $navigationLabel = "Pengumuman";
+    protected static ?int $navigationSort = 10;
+    protected static ?string $modelLabel = "Pengumuman";
+    protected static ?string $pluralModelLabel = "Pengumuman";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

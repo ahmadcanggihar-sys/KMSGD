@@ -21,6 +21,12 @@ class CategoryResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = Category::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Kegiatan";
+    protected static ?string $navigationLabel = "Kategori Artikel";
+    protected static ?int $navigationSort = 40;
+    protected static ?string $modelLabel = "Kategori Artikel";
+    protected static ?string $pluralModelLabel = "Kategori Artikel";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

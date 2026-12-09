@@ -21,6 +21,12 @@ class StaticPageResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = StaticPage::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Halaman Tentang";
+    protected static ?int $navigationSort = 10;
+    protected static ?string $modelLabel = "Halaman";
+    protected static ?string $pluralModelLabel = "Halaman";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

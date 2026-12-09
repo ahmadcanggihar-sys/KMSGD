@@ -21,6 +21,12 @@ class LeadershipMemberResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = LeadershipMember::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Anggota Kepengurusan";
+    protected static ?int $navigationSort = 40;
+    protected static ?string $modelLabel = "Anggota";
+    protected static ?string $pluralModelLabel = "Anggota";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

@@ -93,6 +93,7 @@ class SiteController
                 'content' => $this->text($article->content),
                 'publishedAt' => $article->published_at?->toIso8601String(),
                 'image' => $this->media($article->featuredMedia),
+                'mediaKind' => $article->featuredMedia?->kind,
             ])->values()->all(),
             'announcements' => $announcements->map(fn (Announcement $announcement): array => [
                 'title' => $announcement->title,
@@ -101,6 +102,7 @@ class SiteController
                 'content' => $this->text($announcement->content),
                 'publishedAt' => $announcement->published_at?->toIso8601String(),
                 'image' => $this->media($announcement->featuredMedia),
+                'mediaKind' => $announcement->featuredMedia?->kind,
             ])->values()->all(),
             'activities' => $activities->map(fn (Activity $activity): array => [
                 'title' => $activity->title,
@@ -109,6 +111,7 @@ class SiteController
                 'content' => $this->text($activity->content),
                 'publishedAt' => $activity->starts_at?->toIso8601String(),
                 'image' => $this->media($activity->featuredMedia),
+                'mediaKind' => $activity->featuredMedia?->kind,
             ])->values()->all(),
             'structure' => [
                 'period' => $period?->name,

@@ -21,6 +21,12 @@ class GalleryAlbumResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = GalleryAlbum::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Galeri";
+    protected static ?string $navigationLabel = "Album Galeri";
+    protected static ?int $navigationSort = 10;
+    protected static ?string $modelLabel = "Album";
+    protected static ?string $pluralModelLabel = "Album";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

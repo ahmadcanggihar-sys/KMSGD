@@ -21,6 +21,12 @@ class SpecialBodyResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = SpecialBody::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Badan Khusus";
+    protected static ?int $navigationSort = 70;
+    protected static ?string $modelLabel = "Badan Khusus";
+    protected static ?string $pluralModelLabel = "Badan Khusus";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

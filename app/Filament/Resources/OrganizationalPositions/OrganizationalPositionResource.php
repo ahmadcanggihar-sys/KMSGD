@@ -21,6 +21,12 @@ class OrganizationalPositionResource extends Resource
     use \App\Filament\Resources\Concerns\HasCmsAuthorization;
     protected static ?string $model = OrganizationalPosition::class;
 
+    protected static string|\UnitEnum|null $navigationGroup = "Tentang";
+    protected static ?string $navigationLabel = "Posisi Organisasi";
+    protected static ?int $navigationSort = 50;
+    protected static ?string $modelLabel = "Posisi";
+    protected static ?string $pluralModelLabel = "Posisi";
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema
