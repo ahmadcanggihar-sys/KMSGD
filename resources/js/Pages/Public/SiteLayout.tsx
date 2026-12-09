@@ -104,7 +104,12 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
       element.dataset.revealReady = 'true'
       element.classList.add('reveal')
       element.style.setProperty('--reveal-delay', `${Math.min(order++ % 6, 5) * 70}ms`)
-      observer.observe(element)
+      const rect = element.getBoundingClientRect()
+      if (rect.bottom < 0 || (rect.top < window.innerHeight && rect.bottom > 0)) {
+        element.classList.add('in-view')
+      } else {
+        observer.observe(element)
+      }
     }
 
     const scan = (root: ParentNode) => {
