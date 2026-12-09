@@ -30,7 +30,14 @@ if (projectId) {
   const response = await fetch(endpoint, { headers: { Accept: 'application/json' } })
   if (!response.ok) throw new Error(`Sanity query failed: ${response.status} ${response.statusText}`)
   const payload = await response.json()
-  content = { ...fallback, ...(payload.result ?? {}) }
+  const result = payload.result ?? {}
+  content = Object.fromEntries(Object.entries(fallback).map(([key, fallbackValue]) => {
+    const value = result[key]
+    if (value == null) return [key, fallbackValue]
+    if (Array.isArray(value)) return [key, value]
+    if (typeof value === 'object' && !Array.isArray(fallbackValue)) return [key, { ...fallbackValue, ...value }]
+    return [key, value]
+  }))
 }
 
 await fs.writeFile(outputPath, `${JSON.stringify(content, null, 2)}\n`)
