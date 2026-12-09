@@ -111,6 +111,8 @@ Use the **json** type for `social_links` and `homepage_metrics`.
 
 ## Organization
 
+- **Founder**, **Department**, and **Leadership Member** forms include **Upload foto**. Wait for **Pengunggahan selesai**, then save; the photo is stored in Media automatically.
+
 - **Founder** — founder cards on the homepage.
 - **Leadership Period** — create the active period and mark it current.
 - **Leadership Member** — attach members to the current period, position and department.

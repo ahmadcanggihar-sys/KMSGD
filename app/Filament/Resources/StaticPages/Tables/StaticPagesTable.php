@@ -18,8 +18,11 @@ class StaticPagesTable
     {
         return $table
             ->columns([
-                ImageColumn::make('social_image_id')
-                    ->numeric()
+                ImageColumn::make('socialImage.path')
+                    ->label('Gambar')
+                    ->disk('public')
+                    ->square()
+                    ->height(40)
                     ->sortable(),
                 TextColumn::make('title')
                     ->searchable(),

@@ -18,8 +18,11 @@ class FoundersTable
     {
         return $table
             ->columns([
-                ImageColumn::make('image_id')
-                    ->numeric()
+                ImageColumn::make('image.path')
+                    ->label('Foto')
+                    ->disk('public')
+                    ->square()
+                    ->height(40)
                     ->sortable(),
                 TextColumn::make('name')
                     ->searchable(),

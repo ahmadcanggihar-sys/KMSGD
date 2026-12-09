@@ -28,8 +28,11 @@ class LeadershipMembersTable
                 TextColumn::make('department_id')
                     ->numeric()
                     ->sortable(),
-                ImageColumn::make('image_id')
-                    ->numeric()
+                ImageColumn::make('image.path')
+                    ->label('Foto')
+                    ->disk('public')
+                    ->square()
+                    ->height(40)
                     ->sortable(),
                 TextColumn::make('name')
                     ->searchable(),

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Departments\Schemas;
 
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -14,8 +15,8 @@ class DepartmentForm
     {
         return $schema
             ->components([
-                FileUpload::make('image_id')
-                    ->image(),
+                FileUpload::make('photo_upload')->label('Upload foto departemen')->image()->disk('public')->directory('departments')->maxSize(51200)->columnSpanFull(),
+                Select::make('image_id')->label('Atau pilih media yang sudah ada')->relationship('image', 'original_name')->searchable()->preload()->nullable(),
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('slug')
