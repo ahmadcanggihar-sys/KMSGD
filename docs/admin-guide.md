@@ -26,8 +26,10 @@ Open **Navigation Item**.
 
 The seeded header contains:
 
+- The **Tentang** label is a link to `/tentang`; its caret opens the dropdown.
+
 - Beranda
-- Tentang → Tentang KMSGD, Profil, Struktur Organisasi, Departemen, Badan Khusus, Demisioner
+- Tentang (langsung ke `/tentang`) → Profil, Struktur Organisasi, Departemen, Badan Khusus, Demisioner
 - Kegiatan → Agenda Kegiatan, Artikel
 - Pengumuman
 - Galeri

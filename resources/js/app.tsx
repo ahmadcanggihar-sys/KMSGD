@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom'
 import { createRoot } from 'react-dom/client'
 import generatedContent from './generated-content.json'
 import type { SiteContent } from './lib/content'
@@ -26,6 +26,10 @@ function CmsPage({ slug, content, siteProps }: { slug: string; content: SiteCont
 function DynamicCmsPage({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
   const { slug } = useParams()
   return <CmsPage slug={slug ?? ''} content={content} siteProps={siteProps} />
+}
+
+function TentangPage({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+  return <CmsPage slug="tentang-kmsgd" content={content} siteProps={siteProps} />
 }
 
 function ArticleRoute({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
@@ -77,7 +81,7 @@ function App() {
     <Route path="/demisioner" element={<Structure data={{ period: null, members: [], formerLeadership: content.structure.formerLeadership, specialBodies: [] }} siteProps={siteProps} onlyFormerLeadership />} />
     <Route path="/halaman/:slug" element={<DynamicCmsPage content={content} siteProps={siteProps} />} />
     <Route path="/kontak" element={<Contact contact={content.contact} siteProps={siteProps} />} />
-    <Route path="/tentang" element={<Navigate to="/profil" replace />} />
+    <Route path="/tentang" element={<TentangPage content={content} siteProps={siteProps} />} />
     <Route path="*" element={<NotFound siteProps={siteProps} />} />
   </Routes></BrowserRouter>
 }

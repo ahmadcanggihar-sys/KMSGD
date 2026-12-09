@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useState, type PropsWithChildren } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { safeExternalUrl, type NavItem, type Navigation } from '../../lib/content'
 
 type SiteLayoutProps = PropsWithChildren<{
@@ -33,15 +33,16 @@ const fallbackHeader: NavItem[] = [
 ]
 
 function HeaderNav({ items, closeMenu }: { items: NavItem[]; closeMenu: () => void }) {
-  const location = useLocation()
-
   return <>{items.map((item) => item.children?.length
-    ? <details className="desktop-about nav-dropdown" key={item.label}>
-        <summary className={item.children.some((child) => child.url === location.pathname) ? 'active' : undefined}>{item.label}</summary>
-        <div className="about-menu">
-          {item.children.map((child) => <NavLink key={`${item.label}-${child.label}`} to={child.url} className={navClass} onClick={closeMenu}>{child.label}</NavLink>)}
-        </div>
-      </details>
+    ? <div className="nav-dropdown" key={item.label}>
+        <NavLink to={item.url} end={item.url === '/'} className={navClass} onClick={closeMenu}>{item.label}</NavLink>
+        <details className="desktop-about nav-caret">
+          <summary aria-label={`Submenu ${item.label}`} />
+          <div className="about-menu">
+            {item.children.map((child) => <NavLink key={`${item.label}-${child.label}`} to={child.url} className={navClass} onClick={closeMenu}>{child.label}</NavLink>)}
+          </div>
+        </details>
+      </div>
     : <NavLink key={item.label} to={item.url} end={item.url === '/'} className={navClass} onClick={closeMenu}>{item.label}</NavLink>)}</>
 }
 

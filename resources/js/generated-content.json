@@ -202,13 +202,8 @@
       },
       {
         "label": "Tentang",
-        "url": "/profil",
+        "url": "/tentang",
         "children": [
-          {
-            "label": "Tentang KMSGD",
-            "url": "/halaman/tentang-kmsgd",
-            "children": []
-          },
           {
             "label": "Profil",
             "url": "/profil",
