@@ -27,7 +27,7 @@ Open **Navigation Item**.
 The seeded header contains:
 
 - Beranda
-- Tentang → Profil, Struktur Organisasi, Departemen, Badan Khusus, Demisioner
+- Tentang → Tentang KMSGD, Profil, Struktur Organisasi, Departemen, Badan Khusus, Demisioner
 - Kegiatan → Agenda Kegiatan, Artikel
 - Pengumuman
 - Galeri
@@ -39,6 +39,7 @@ Open **Static Page** and edit the matching slug:
 
 | Slug | Page |
 |---|---|
+| `tentang-kmsgd` | Tentang KMSGD |
 | `profil` | Profil Organisasi |
 | `sejarah` | Sejarah |
 | `visi-misi` | Visi & Misi |

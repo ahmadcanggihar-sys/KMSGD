@@ -23,6 +23,11 @@ function CmsPage({ slug, content, siteProps }: { slug: string; content: SiteCont
   return <ContentPage title={page?.title ?? slug.replaceAll('-', ' ')} eyebrow={page?.eyebrow ?? 'KMSGD JABODETABEK'} description={page?.excerpt ?? 'Konten ini dikelola melalui CMS.'} content={page?.content} seoTitle={page?.seoTitle} metaDescription={page?.metaDescription} siteProps={siteProps} />
 }
 
+function DynamicCmsPage({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+  const { slug } = useParams()
+  return <CmsPage slug={slug ?? ''} content={content} siteProps={siteProps} />
+}
+
 function ArticleRoute({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
   const { slug } = useParams()
   const article = content.articles.find((item) => item.slug === slug)
@@ -70,6 +75,7 @@ function App() {
     <Route path="/galeri" element={<Gallery albums={content.gallery} siteProps={siteProps} />} />
     <Route path="/badan-khusus" element={<Structure data={{ period: null, members: [], formerLeadership: [], specialBodies: content.structure.specialBodies }} siteProps={siteProps} onlySpecialBodies />} />
     <Route path="/demisioner" element={<Structure data={{ period: null, members: [], formerLeadership: content.structure.formerLeadership, specialBodies: [] }} siteProps={siteProps} onlyFormerLeadership />} />
+    <Route path="/halaman/:slug" element={<DynamicCmsPage content={content} siteProps={siteProps} />} />
     <Route path="/kontak" element={<Contact contact={content.contact} siteProps={siteProps} />} />
     <Route path="/tentang" element={<Navigate to="/profil" replace />} />
     <Route path="*" element={<NotFound siteProps={siteProps} />} />

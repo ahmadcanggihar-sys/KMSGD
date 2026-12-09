@@ -42,6 +42,15 @@
   },
   "pages": [
     {
+      "title": "Tentang KMSGD",
+      "slug": "tentang-kmsgd",
+      "eyebrow": "TENTANG KAMI",
+      "excerpt": "KMSGD adalah organisasi kemahasiswaan daerah yang didirikan pada Mei 1964 untuk mahasiswa Ciayumajakuning di Jabodetabek.",
+      "content": "KMSGD (Keluarga Mahasiswa Sunan Gunung Djati) adalah organisasi kemahasiswaan daerah yang didirikan pada bulan Mei 1964 untuk mahasiswa dari daerah Ciayumajakuning (Cirebon, Indramayu, Majalengka, dan Kuningan) yang belajar di Jabodetabek.\n\n## Detail Utama\n- Tujuan & Anggota: Menyatukan mahasiswa asal Cirebon, Indramayu, Majalengka, dan Kuningan yang tinggal dan belajar di Jabodetabek.\n- Sejarah: Didirikan pada bulan Mei 1964 untuk membangun persatuan dan dukungan di antara mahasiswa dari wilayah yang tinggal jauh dari rumah.\n- Sekretariat & Asrama: Terkait dengan sekretariat dan asrama mahasiswa di kawasan Ciputat / Pisangan Tangsel (sekitar Jl. Ir. H. Djuanda Gg. Swadaya No. 79).",
+      "seoTitle": "Tentang KMSGD",
+      "metaDescription": "Sejarah, tujuan, dan sekretariat KMSGD Jabodetabek."
+    },
+    {
       "title": "Profil Organisasi",
       "slug": "profil",
       "eyebrow": "TENTANG KAMI",
@@ -195,6 +204,11 @@
         "label": "Tentang",
         "url": "/profil",
         "children": [
+          {
+            "label": "Tentang KMSGD",
+            "url": "/halaman/tentang-kmsgd",
+            "children": []
+          },
           {
             "label": "Profil",
             "url": "/profil",
