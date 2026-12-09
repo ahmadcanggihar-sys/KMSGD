@@ -6,6 +6,8 @@ The dashboard stores content in MySQL.
 
 ## Dashboard menu
 
+Use **Halaman Publik -> Semua Halaman** for a direct map of every public Tentang page to its editor. **Dewan Pembina** in the public menu is the `/badan-khusus` page, so edit it under **Badan Khusus / Special Body**.
+
 The sidebar follows the public site navigation:
 
 - **Beranda** — dashboard

@@ -30,6 +30,7 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile()
             ->navigationGroups([
+            'Halaman Publik',
                 'Tentang',
                 'Kegiatan',
                 'Pengumuman',
