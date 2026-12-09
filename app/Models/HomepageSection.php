@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class HomepageSection extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['key', 'type', 'payload', 'sort_order', 'is_enabled'];
+
+    protected function casts(): array
+    {
+        return ['payload' => 'array', 'is_enabled' => 'boolean'];
+    }
+}

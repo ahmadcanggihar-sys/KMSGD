@@ -1,0 +1,4 @@
+import { defineField, defineType } from 'sanity'
+import { imageField, orderField, statusField } from './helpers'
+
+export const galleryAlbum = defineType({ name: 'galleryAlbum', title: 'Album Galeri', type: 'document', fields: [defineField({ name: 'title', title: 'Judul album', type: 'string', validation: (rule) => rule.required() }), defineField({ name: 'description', title: 'Deskripsi', type: 'text', rows: 4 }), imageField('coverImage', 'Cover album'), defineField({ name: 'images', title: 'Gambar album', type: 'array', of: [{ type: 'image', options: { hotspot: true }, fields: [defineField({ name: 'alt', title: 'Alt text', type: 'string', validation: (rule) => rule.required() }), defineField({ name: 'caption', title: 'Caption', type: 'string' }), defineField({ name: 'photographer', title: 'Kredit fotografer', type: 'string' })] }], validation: (rule) => rule.max(100) }), statusField, orderField] })

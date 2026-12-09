@@ -1,0 +1,29 @@
+node_modules/
+dist/
+
+# Laravel (reserved for backend foundation)
+/vendor/
+.env
+.env.*
+!.env.example
+storage/*.key
+storage/framework/
+storage/logs/
+bootstrap/cache/
+
+# Local tools and OS files
+.phpunit.result.cache
+.tools/
+.DS_Store
+Thumbs.db
+
+/public/css/filament
+/public/fonts/filament
+/public/js/filament
+
+# Deployment artifacts and credentials
+deploy/
+.deploy.env
+
+# Local runtime database
+/database/*.sqlite

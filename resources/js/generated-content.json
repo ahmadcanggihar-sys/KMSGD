@@ -1,0 +1,178 @@
+{
+  "settings": {
+    "siteName": "KMSGD Jabodetabek",
+    "description": "Keluarga Mahasiswa Sunan Gunung Djati Jabodetabek. Wadah silaturahmi dan pengembangan diri mahasiswa.",
+    "email": "kmsgd.jabodetabek@gmail.com",
+    "whatsapp": "6281234567890",
+    "address": "Jl. Margonda Raya No. 100, Depok, Jawa Barat, Indonesia 16424",
+    "registrationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfe6zDaBdzQFCyMfCg0jaDJH427YSm5CGLwaPXrYksx4_BMXg/viewform?usp=dialog",
+    "socialLinks": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kmsgd.jabodetabek"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@kmsgdjabodetabek"
+      },
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@kmsgd.jabodetabek"
+      }
+    ]
+  },
+  "homepage": {
+    "heroTitle": "Keluarga Mahasiswa Sunan Gunung Djati Jabodetabek",
+    "heroDescription": "Wadah silaturahmi, kolaborasi, dan pengembangan diri bagi mahasiswa Sunan Gunung Djati di kawasan metropolitan Jabodetabek.",
+    "metrics": [
+      {
+        "label": "Anggota Aktif",
+        "value": "0+"
+      },
+      {
+        "label": "Program Kegiatan",
+        "value": "50+"
+      },
+      {
+        "label": "Tahun Berdiri",
+        "value": "15+"
+      }
+    ],
+    "quote": "Al-Fatihah untuk para pendiri yang telah berpulang. Jasa mu abadi dalam sanubari kami."
+  },
+  "pages": [
+    {
+      "title": "Profil Organisasi",
+      "slug": "profil",
+      "eyebrow": "TENTANG KAMI",
+      "excerpt": "Mengenal lebih dekat identitas, sejarah, dan arah gerak Keluarga Mahasiswa Sunan Gunung Djati di wilayah Jabodetabek.",
+      "content": "## Visi\nMewujudkan wadah kekeluargaan yang solid, progresif, dan berintegritas bagi mahasiswa Sunan Gunung Djati di Jabodetabek, serta menjadi inisiator perubahan positif bagi masyarakat.\n## Misi\n- Mempererat tali silaturahmi antar anggota melalui kegiatan rutin dan insidental.\n- Mengembangkan potensi akademik dan non-akademik anggota secara berkelanjutan.\n- Berperan aktif dalam pengabdian masyarakat di lingkungan Jabodetabek.\n- Menjalin sinergi dengan instansi dan organisasi lain yang sejalan.\n## Jejak Langkah\nKMSGD lahir dari sebuah visi besar untuk menciptakan wadah kolaborasi, inovasi, dan pengabdian yang nyata. Sejak awal berdiri, organisasi ini terus berkomitmen menjadi jembatan bagi pengembangan potensi, kreativitas, serta karakter kepemimpinan yang adaptif terhadap pesatnya perkembangan zaman.\nMelalui berbagai program kerja strategis, aksi sosial, dan kolaborasi lintas generasi, setiap jejak langkah yang telah diukir bukan sekadar cerita masa lalu. Ini adalah fondasi berkelanjutan untuk terus memberikan dampak positif bagi masyarakat, menjaga nilai-nilai kekeluargaan yang erat, dan menginspirasi lahirnya masa depan yang lebih gemilang.\n## Hymne & Mars\nHymne KMSGD Jabodetabek dan Mars KMSGD Jabodetabek dinyanyikan pada setiap kegiatan resmi organisasi. Audio belum tersedia pada sumber publik.",
+      "seoTitle": "Profil Organisasi",
+      "metaDescription": "Visi, misi, jejak langkah, hymne, dan mars KMSGD Jabodetabek."
+    },
+    {
+      "title": "Sejarah",
+      "slug": "sejarah",
+      "eyebrow": "TENTANG KAMI",
+      "excerpt": "Jejak langkah dan sejarah berdirinya KMSGD Jabodetabek.",
+      "content": "KMSGD lahir dari sebuah visi besar untuk menciptakan wadah kolaborasi, inovasi, dan pengabdian yang nyata. Sejak awal berdiri, organisasi ini terus berkomitmen menjadi jembatan bagi pengembangan potensi, kreativitas, serta karakter kepemimpinan yang adaptif terhadap pesatnya perkembangan zaman.\nMelalui berbagai program kerja strategis, aksi sosial, dan kolaborasi lintas generasi, setiap jejak langkah yang telah diukir bukan sekadar cerita masa lalu. Ini adalah fondasi berkelanjutan untuk terus memberikan dampak positif bagi masyarakat, menjaga nilai-nilai kekeluargaan yang erat, dan menginspirasi lahirnya masa depan yang lebih gemilang.",
+      "seoTitle": "Sejarah",
+      "metaDescription": "Sejarah dan jejak langkah KMSGD Jabodetabek."
+    },
+    {
+      "title": "Visi & Misi",
+      "slug": "visi-misi",
+      "eyebrow": "TENTANG KAMI",
+      "excerpt": "Arah gerak dan komitmen KMSGD Jabodetabek.",
+      "content": "## Visi\nMewujudkan wadah kekeluargaan yang solid, progresif, dan berintegritas bagi mahasiswa Sunan Gunung Djati di Jabodetabek, serta menjadi inisiator perubahan positif bagi masyarakat.\n## Misi\n- Mempererat tali silaturahmi antar anggota melalui kegiatan rutin dan insidental.\n- Mengembangkan potensi akademik dan non-akademik anggota secara berkelanjutan.\n- Berperan aktif dalam pengabdian masyarakat di lingkungan Jabodetabek.\n- Menjalin sinergi dengan instansi dan organisasi lain yang sejalan.",
+      "seoTitle": "Visi & Misi",
+      "metaDescription": "Visi dan misi KMSGD Jabodetabek."
+    },
+    {
+      "title": "Hymne & Mars",
+      "slug": "hymne",
+      "eyebrow": "TENTANG KAMI",
+      "excerpt": "Hymne dan Mars KMSGD Jabodetabek.",
+      "content": "Hymne KMSGD Jabodetabek dan Mars KMSGD Jabodetabek dinyanyikan pada setiap kegiatan resmi organisasi. Audio belum tersedia pada sumber publik.",
+      "seoTitle": "Hymne & Mars",
+      "metaDescription": "Hymne dan Mars KMSGD Jabodetabek."
+    }
+  ],
+  "articles": [],
+  "announcements": [],
+  "activities": [],
+  "structure": {
+    "period": null,
+    "members": [],
+    "formerLeadership": [],
+    "specialBodies": []
+  },
+  "departments": [],
+  "founders": [
+    {
+      "name": "Achmadi",
+      "bio": "Pendiri Utama · 1928–1962",
+      "image": {
+        "asset": {
+          "url": "/images/founder-achmadi.webp"
+        },
+        "alt": "Potret Achmadi"
+      }
+    },
+    {
+      "name": "Dr Priguna Sidharta",
+      "bio": "Dewan Pendiri · 1928–1950",
+      "image": {
+        "asset": {
+          "url": "/images/founder-priguna-sidharta.webp"
+        },
+        "alt": "Potret Dr Priguna Sidharta"
+      }
+    },
+    {
+      "name": "Machmud Pasha",
+      "bio": "Dewan Pendiri · 1928–1955",
+      "image": {
+        "asset": {
+          "url": "/images/founder-machmud-pasha.webp"
+        },
+        "alt": "Potret Machmud Pasha"
+      }
+    },
+    {
+      "name": "Moh. Matsna HS",
+      "bio": "Dewan Pendiri · 1928–1968",
+      "image": {
+        "asset": {
+          "url": "/images/founder-matsna-hs.webp"
+        },
+        "alt": "Potret Moh. Matsna HS"
+      }
+    },
+    {
+      "name": "Soeparno",
+      "bio": "Dewan Pendiri · 1928–1968",
+      "image": {
+        "asset": {
+          "url": "/images/founder-soeparno.webp"
+        },
+        "alt": "Potret Soeparno"
+      }
+    },
+    {
+      "name": "Surya Darma",
+      "bio": "Dewan Pendiri · 1928–1968",
+      "image": {
+        "asset": {
+          "url": "/images/founder-surya-darma.webp"
+        },
+        "alt": "Potret Surya Darma"
+      }
+    }
+  ],
+  "gallery": [],
+  "registration": {
+    "title": "Pendaftaran",
+    "description": "Bergabung dengan Keluarga Mahasiswa Sunan Gunung Djati Jabodetabek.",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSfe6zDaBdzQFCyMfCg0jaDJH427YSm5CGLwaPXrYksx4_BMXg/viewform?usp=dialog"
+  },
+  "contact": {
+    "email": "kmsgd.jabodetabek@gmail.com",
+    "whatsapp": "6281234567890",
+    "address": "Jl. Margonda Raya No. 100, Depok, Jawa Barat, Indonesia 16424",
+    "socialLinks": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kmsgd.jabodetabek"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@kmsgdjabodetabek"
+      },
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@kmsgd.jabodetabek"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+import { ArrowLeft } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import type { CardItem } from '../../lib/content'
+import { formatDate, imageUrl } from '../../lib/content'
+import Seo from './Seo'
+import SiteLayout from './SiteLayout'
+
+type Props = { article?: CardItem; siteProps: { siteName: string; description?: string | null } }
+
+export default function ArticleDetail({ article, siteProps }: Props) {
+  if (!article) return <SiteLayout {...siteProps}><Seo title="Artikel tidak ditemukan" /><section className="section empty-state"><h3>Artikel tidak ditemukan</h3><Link className="button outline" to="/artikel"><ArrowLeft size={16} /> Kembali ke artikel</Link></section></SiteLayout>
+  const image = imageUrl(article.image)
+  return <SiteLayout {...siteProps}><Seo title={article.title} description={article.excerpt} image={image} /><header className="page-title"><span className="eyebrow">ARTIKEL</span><h1>{article.title}</h1>{formatDate(article.publishedAt) && <time dateTime={article.publishedAt ?? undefined}>{formatDate(article.publishedAt)}</time>}</header><section className="section prose">{image && <img className="article-image" src={image} alt={article.image?.alt ?? article.title} />}{article.description || article.excerpt ? <p className="content-copy">{article.description ?? article.excerpt}</p> : <div className="empty-state"><p>Isi artikel belum tersedia.</p></div>}<Link className="button outline" to="/artikel"><ArrowLeft size={16} /> Kembali ke artikel</Link></section></SiteLayout>
+}

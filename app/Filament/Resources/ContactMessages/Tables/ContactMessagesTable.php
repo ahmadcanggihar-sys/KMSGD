@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Filament\Resources\ContactMessages\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+
+class ContactMessagesTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table->columns([
+            TextColumn::make('name')->searchable(),
+            TextColumn::make('email')->label('Email')->searchable(),
+            TextColumn::make('subject')->searchable()->limit(45),
+            TextColumn::make('status')->badge()->sortable(),
+            TextColumn::make('handler.name')->label('Ditangani oleh'),
+            TextColumn::make('created_at')->dateTime()->sortable(),
+        ])->recordActions([
+            EditAction::make(),
+        ])->toolbarActions([
+            BulkActionGroup::make([
+                DeleteBulkAction::make(),
+            ]),
+        ]);
+    }
+}
