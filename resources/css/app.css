@@ -336,3 +336,67 @@ html { scroll-padding-top: 100px; }
   .brand { font-size: 12px; }
   .brand img { width: 32px; height: 32px; }
 }
+
+/* Elegant scroll state */
+.site-header { transition: padding .35s cubic-bezier(.22, .61, .36, 1); }
+.nav-wrap {
+  transition: min-height .35s cubic-bezier(.22, .61, .36, 1),
+    background-color .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    transform .35s cubic-bezier(.22, .61, .36, 1);
+}
+.brand img { transition: width .35s cubic-bezier(.22, .61, .36, 1), height .35s cubic-bezier(.22, .61, .36, 1); }
+.nav-progress {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), #fff2a8);
+  box-shadow: 0 0 10px rgba(255, 215, 0, .55);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.site-header.scrolled { padding-top: 8px; padding-bottom: 8px; }
+.site-header.scrolled .nav-wrap {
+  min-height: 56px;
+  background: rgba(8, 8, 8, .94);
+  border-color: rgba(255, 215, 0, .48);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .65), 0 0 26px rgba(255, 215, 0, .08), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transform: translateY(-1px);
+}
+.site-header.scrolled .brand img { width: 34px; height: 34px; }
+
+@media (max-width: 760px) {
+  .site-header.scrolled { padding: 8px 12px; }
+  .site-header.scrolled .nav-wrap { min-height: 54px; }
+  .site-header.scrolled .brand img { width: 32px; height: 32px; }
+  .nav-progress { left: 18px; right: 18px; bottom: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .nav-wrap, .brand img { transition: none; }
+}
+
+/* Page content scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(.985);
+  transition:
+    opacity .75s cubic-bezier(.22, .61, .36, 1),
+    transform .75s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

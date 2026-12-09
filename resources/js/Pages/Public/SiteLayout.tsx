@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
-import { useState, type PropsWithChildren } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState, type PropsWithChildren } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { safeExternalUrl, type NavItem, type Navigation } from '../../lib/content'
 
 type SiteLayoutProps = PropsWithChildren<{
@@ -54,7 +54,77 @@ function FooterLink({ item }: { item: NavItem }) {
 
 export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', description, email, whatsapp, socialLinks = [], navigation }: SiteLayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const progressRef = useRef<HTMLSpanElement>(null)
+  const location = useLocation()
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const scrollTop = window.scrollY
+      setScrolled(scrollTop > 24)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(1, scrollTop / max) : 0
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`
+        progressRef.current.style.opacity = scrollTop > 4 ? '1' : '0'
+      }
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const selector = '.hero-copy, .hero-art, .metrics > div, .page-title, .section-head, .content-card, .profile-card, .founder-card, .gallery-album, .gallery-grid figure, .contact-grid > *, .empty-state, .cta, .prose > *, .split-section > *, .footer-grid > *'
+    const roots = [document.querySelector('main'), document.querySelector('footer')].filter(Boolean) as HTMLElement[]
+    if (!roots.length) return
+
+    let order = 0
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('in-view')
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
+
+    const reveal = (element: HTMLElement) => {
+      if (element.dataset.revealReady) return
+      element.dataset.revealReady = 'true'
+      element.classList.add('reveal')
+      element.style.setProperty('--reveal-delay', `${Math.min(order++ % 6, 5) * 70}ms`)
+      observer.observe(element)
+    }
+
+    const scan = (root: ParentNode) => {
+      if (root instanceof HTMLElement && root.matches(selector)) reveal(root)
+      root.querySelectorAll<HTMLElement>(selector).forEach(reveal)
+    }
+
+    roots.forEach(scan)
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof HTMLElement) scan(node)
+        }
+      }
+    })
+    roots.forEach((root) => mutations.observe(root, { childList: true, subtree: true }))
+
+    return () => { observer.disconnect(); mutations.disconnect() }
+  }, [location.pathname])
+
   const digits = whatsapp?.replace(/\D/g, '') ?? ''
   const chatHref = digits ? `https://wa.me/${digits}` : '/kontak'
   const header = navigation?.header?.length ? navigation.header : fallbackHeader
@@ -74,7 +144,7 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
 
   return <>
     <a className="skip" href="#content">Lewati ke konten</a>
-    <header className="site-header"><div className="nav-wrap">
+    <header className={`site-header${scrolled ? ' scrolled' : ''}`}><div className="nav-wrap">
       <Link className="brand" to="/" aria-label={`${siteName}, beranda`} onClick={closeMenu}>
         <img src="/images/logo-kmsgd.webp" alt="" width={38} height={38} />
         <span>KMSGD <strong>JABODETABEK</strong></span>
@@ -83,6 +153,7 @@ export default function SiteLayout({ children, siteName = 'KMSGD Jabodetabek', d
         <HeaderNav items={header} closeMenu={closeMenu} />
       </nav>
       <button className="nav-toggle" type="button" aria-label={menuOpen ? 'Tutup navigasi' : 'Buka navigasi'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+      <span className="nav-progress" ref={progressRef} aria-hidden="true" />
     </div></header>
     <main id="content" className="main">{children}</main>
     <a className="chat-float" href={chatHref} target={digits ? '_blank' : undefined} rel={digits ? 'noopener noreferrer' : undefined} aria-label="Chat via WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-3 .8.8-2.9-.2-.4A8 8 0 1 1 12 20zm4.4-5.8c-.2-.1-1.3-.7-1.5-.8-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1-1.3-.6-2.2-1.2-3-2.6-.2-.3.2-.4.6-1 .1-.2 0-.4 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.1 1.7-.9 2.8.3 1.6 1.8 3.4 3.2 4.3 2 1.3 3.8 1.5 4.8 1.1.6-.3 1.1-1 1.2-1.5.1-.5 0-.8-.2-.9z" /></svg></a>
