@@ -14,9 +14,10 @@ const meta = {
   pengumuman: { eyebrow: 'INFORMASI RESMI', back: 'Kembali ke pengumuman', path: '/pengumuman', missing: 'Pengumuman tidak ditemukan' },
 }
 
-export default function PostDetail({ item, kind, siteProps }: { item?: CardItem; kind: Kind; siteProps: SiteProps }) {
+export default function PostDetail({ item, kind, siteProps, loading = false }: { item?: CardItem; kind: Kind; siteProps: SiteProps; loading?: boolean }) {
   const labels = meta[kind]
 
+  if (!item && loading) return <SiteLayout {...siteProps}><Seo title="Memuat..." /><section className="section empty-state"><h3>Memuat konten...</h3></section></SiteLayout>
   if (!item) {
     return <SiteLayout {...siteProps}><Seo title={labels.missing} /><section className="section empty-state"><h3>{labels.missing}</h3><Link className="button outline" to={labels.path}><ArrowLeft size={16} aria-hidden="true" /> {labels.back}</Link></section></SiteLayout>
   }

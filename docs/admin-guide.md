@@ -39,6 +39,11 @@ Published activities appear on `/kegiatan` and in the homepage **Fokus Kegiatan*
 
 Published articles appear at `/artikel`, at `/artikel/{slug}`, and under **Kegiatan → Artikel** in the navigation.
 
+## Footer
+
+- **Pengaturan Website -> Link Footer** edits the footer **Organisasi** column (Sejarah, Visi & Misi, Struktur Organisasi, Hymne & Mars).
+- Footer **Terhubung** links come from Settings.
+
 ## Navigation
 
 Open **Navigation Item**.

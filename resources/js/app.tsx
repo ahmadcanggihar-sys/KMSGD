@@ -13,44 +13,48 @@ import Gallery from './Pages/Public/Gallery'
 import Home from './Pages/Public/Home'
 import ListingPage from './Pages/Public/ListingPage'
 import NotFound from './Pages/Public/NotFound'
+import Seo from './Pages/Public/Seo'
+import SiteLayout from './Pages/Public/SiteLayout'
 import PostDetail from './Pages/Public/PostDetail'
 import Structure from './Pages/Public/Structure'
 import '../css/app.css'
 
 const initialContent = generatedContent as SiteContent
 
-function CmsPage({ slug, content, siteProps }: { slug: string; content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+function CmsPage({ slug, content, siteProps, loading = false }: { slug: string; content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] }; loading?: boolean }) {
   const page = pageFor(content, slug)
+  if (!page && loading) return <SiteLayout {...siteProps}><Seo title="Memuat..." /><section className="section empty-state"><h3>Memuat konten...</h3></section></SiteLayout>
   return <ContentPage title={page?.title ?? slug.replaceAll('-', ' ')} eyebrow={page?.eyebrow ?? 'KMSGD JABODETABEK'} description={page?.excerpt ?? 'Konten ini dikelola melalui CMS.'} content={page?.content} seoTitle={page?.seoTitle} metaDescription={page?.metaDescription} siteProps={siteProps} />
 }
 
-function DynamicCmsPage({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+function DynamicCmsPage({ content, siteProps, loading }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] }; loading: boolean }) {
   const { slug } = useParams()
-  return <CmsPage slug={slug ?? ''} content={content} siteProps={siteProps} />
+  return <CmsPage slug={slug ?? ''} content={content} siteProps={siteProps} loading={loading} />
 }
 
-function ActivityRoute({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+function ActivityRoute({ content, siteProps, loading }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] }; loading: boolean }) {
   const { slug } = useParams()
-  return <PostDetail item={content.activities.find((item) => item.slug === slug)} kind="kegiatan" siteProps={siteProps} />
+  return <PostDetail item={content.activities.find((item) => item.slug === slug)} kind="kegiatan" siteProps={siteProps} loading={loading} />
 }
 
-function AnnouncementRoute({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+function AnnouncementRoute({ content, siteProps, loading }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] }; loading: boolean }) {
   const { slug } = useParams()
-  return <PostDetail item={content.announcements.find((item) => item.slug === slug)} kind="pengumuman" siteProps={siteProps} />
+  return <PostDetail item={content.announcements.find((item) => item.slug === slug)} kind="pengumuman" siteProps={siteProps} loading={loading} />
 }
 
 function TentangPage({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
   return <CmsPage slug="tentang-kmsgd" content={content} siteProps={siteProps} />
 }
 
-function ArticleRoute({ content, siteProps }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] } }) {
+function ArticleRoute({ content, siteProps, loading }: { content: SiteContent; siteProps: { siteName: string; description?: string | null; email?: string | null; whatsapp?: string | null; socialLinks?: { label: string; url: string }[]; navigation?: SiteContent['navigation'] }; loading: boolean }) {
   const { slug } = useParams()
   const article = content.articles.find((item) => item.slug === slug)
-  return <ArticleDetail article={article} siteProps={siteProps} />
+  return <ArticleDetail article={article} siteProps={siteProps} loading={loading} />
 }
 
 function App() {
   const [content, setContent] = useState<SiteContent>(initialContent)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -58,6 +62,7 @@ function App() {
       .then((response) => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
       .then((data: SiteContent) => { if (data?.settings) setContent(data) })
       .catch(() => undefined)
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
 
     return () => controller.abort()
   }, [])
@@ -75,10 +80,10 @@ function App() {
   return <BrowserRouter><Routes>
     <Route path="/" element={<Home content={content} />} />
     <Route path="/artikel" element={<ListingPage title="Berita dan Artikel" eyebrow="WAWASAN" description="Tulisan dan kabar yang diterbitkan melalui CMS." items={content.articles} emptyTitle="Belum ada artikel" kind="artikel" siteProps={siteProps} />} />
-    <Route path="/artikel/:slug" element={<ArticleRoute content={content} siteProps={siteProps} />} />
+    <Route path="/artikel/:slug" element={<ArticleRoute content={content} siteProps={siteProps} loading={loading} />} />
     <Route path="/kegiatan" element={<ListingPage title="Kegiatan Kami" eyebrow="AGENDA" description="Agenda kegiatan yang diterbitkan melalui CMS." items={content.activities} emptyTitle="Belum ada kegiatan" kind="kegiatan" siteProps={siteProps} />} />
-    <Route path="/kegiatan/:slug" element={<ActivityRoute content={content} siteProps={siteProps} />} />
-    <Route path="/pengumuman/:slug" element={<AnnouncementRoute content={content} siteProps={siteProps} />} />
+    <Route path="/kegiatan/:slug" element={<ActivityRoute content={content} siteProps={siteProps} loading={loading} />} />
+    <Route path="/pengumuman/:slug" element={<AnnouncementRoute content={content} siteProps={siteProps} loading={loading} />} />
     <Route path="/pengumuman" element={<ListingPage title="Pengumuman" eyebrow="INFORMASI RESMI" description="Informasi resmi yang diterbitkan melalui CMS." items={content.announcements} emptyTitle="Belum ada pengumuman" kind="pengumuman" siteProps={siteProps} />} />
     <Route path="/profil" element={<CmsPage slug="profil" content={content} siteProps={siteProps} />} />
     <Route path="/sejarah" element={<CmsPage slug="sejarah" content={content} siteProps={siteProps} />} />
@@ -92,7 +97,7 @@ function App() {
     <Route path="/galeri" element={<Gallery albums={content.gallery} siteProps={siteProps} />} />
     <Route path="/badan-khusus" element={<Structure data={{ period: null, members: [], formerLeadership: [], specialBodies: content.structure.specialBodies }} siteProps={siteProps} onlySpecialBodies />} />
     <Route path="/demisioner" element={<Structure data={{ period: null, members: [], formerLeadership: content.structure.formerLeadership, specialBodies: [] }} siteProps={siteProps} onlyFormerLeadership />} />
-    <Route path="/halaman/:slug" element={<DynamicCmsPage content={content} siteProps={siteProps} />} />
+    <Route path="/halaman/:slug" element={<DynamicCmsPage content={content} siteProps={siteProps} loading={loading} />} />
     <Route path="/kontak" element={<Contact contact={content.contact} siteProps={siteProps} />} />
     <Route path="/tentang" element={<TentangPage content={content} siteProps={siteProps} />} />
     <Route path="*" element={<NotFound siteProps={siteProps} />} />
