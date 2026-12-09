@@ -7,6 +7,7 @@ use App\Http\Controllers\PublicGalleryController;
 use App\Http\Controllers\PublicHomeController;
 use App\Http\Controllers\PublicListingController;
 use App\Http\Controllers\PublicOrganizationController;
+use App\Http\Controllers\SitemapController;
 use App\Models\Article;
 use App\Models\StaticPage;
 use Illuminate\Support\Facades\Route;
@@ -40,16 +41,4 @@ Route::get('/halaman/{staticPage:slug}', [PublicContentController::class, 'show'
 
 Route::get('/robots.txt', fn () => response("User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: ".url('/sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain']));
 
-Route::get('/sitemap.xml', function () {
-    $urls = collect([['loc' => url('/'), 'lastmod' => now()]])
-        ->merge(Article::query()->published()->get(['slug', 'updated_at'])->map(fn (Article $article): array => ['loc' => route('articles.show', $article), 'lastmod' => $article->updated_at]))
-        ->merge(StaticPage::query()->published()->get(['slug', 'updated_at'])->map(fn (StaticPage $page): array => ['loc' => route('pages.show', $page), 'lastmod' => $page->updated_at]));
-
-    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-    foreach ($urls as $item) {
-        $xml .= '<url><loc>'.e($item['loc']).'</loc><lastmod>'.$item['lastmod']->toAtomString().'</lastmod></url>';
-    }
-    $xml .= '</urlset>';
-
-    return response($xml, 200, ['Content-Type' => 'application/xml']);
-});
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

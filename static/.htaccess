@@ -12,6 +12,9 @@ Options -MultiViews -Indexes
     # Laravel CMS, API and Livewire endpoints.
     RewriteRule ^(admin|api|livewire|livewire-[^/]+)(/.*)?$ cms/index.php [L]
 
+    # Dynamic XML sitemap from the CMS.
+    RewriteRule ^sitemap\.xml$ cms/index.php [L]
+
     # Serve existing files and directories directly.
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
