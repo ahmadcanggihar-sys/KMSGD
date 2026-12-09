@@ -28,7 +28,7 @@ jobs:
       - name: Typecheck frontend
         run: npm run typecheck
 
-      - name: Build Cloudflare Pages site
+      - name: Build static site
         run: npm run build
 
   sanity-studio:
